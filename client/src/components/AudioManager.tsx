@@ -47,13 +47,13 @@ export function AudioManager() {
     });
     ambientSoundRef.current = ambientSound;
 
-    const animalAudioData: Array<{ position: [number, number, number]; soundUrl: string; refDistance: number }> = [
-      { position: [-8, 0, -5], soundUrl: '/sounds/hit.mp3', refDistance: 8 },
-      { position: [8, 0, -5], soundUrl: '/sounds/success.mp3', refDistance: 10 },
-      { position: [0, 1, -8], soundUrl: '/sounds/hit.mp3', refDistance: 6 },
+    const animalAudioData: Array<{ position: [number, number, number]; soundUrl: string; refDistance: number; volume: number }> = [
+      { position: [-8, 0, -5], soundUrl: '/sounds/hit.mp3', refDistance: 5, volume: 0.2 },
+      { position: [8, 0, -5], soundUrl: '/sounds/hit.mp3', refDistance: 5, volume: 0.15 },
+      { position: [0, 1, -8], soundUrl: '/sounds/success.mp3', refDistance: 4, volume: 0.25 },
     ];
 
-    animalAudioData.forEach(({ position, soundUrl, refDistance }) => {
+    animalAudioData.forEach(({ position, soundUrl, refDistance, volume }) => {
       const sound = new THREE.PositionalAudio(audioListener);
       let animalClickHandler: (() => void) | null = null;
       
@@ -63,7 +63,7 @@ export function AudioManager() {
         sound.setBuffer(buffer);
         sound.setRefDistance(refDistance);
         sound.setLoop(true);
-        sound.setVolume(0.5);
+        sound.setVolume(volume);
         sound.play();
         
         if (audioListener.context.state === 'suspended') {
