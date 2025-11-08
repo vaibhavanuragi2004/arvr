@@ -103,6 +103,81 @@ function Pavement() {
   );
 }
 
+function ZooPerimeter() {
+  const woodTexture = useTexture("/textures/wood.jpg");
+  
+  const fenceHeight = 2.5;
+  const zooSize = 35;
+  const halfSize = zooSize / 2;
+  const entranceWidth = 6;
+  const frontFenceLength = (zooSize - entranceWidth) / 2;
+  
+  return (
+    <group>
+      <mesh position={[-halfSize, fenceHeight / 2, 0]} castShadow receiveShadow>
+        <boxGeometry args={[0.2, fenceHeight, zooSize]} />
+        <meshStandardMaterial map={woodTexture} color="#654321" />
+      </mesh>
+      
+      <mesh position={[halfSize, fenceHeight / 2, 0]} castShadow receiveShadow>
+        <boxGeometry args={[0.2, fenceHeight, zooSize]} />
+        <meshStandardMaterial map={woodTexture} color="#654321" />
+      </mesh>
+      
+      <mesh position={[0, fenceHeight / 2, -halfSize]} castShadow receiveShadow>
+        <boxGeometry args={[zooSize, fenceHeight, 0.2]} />
+        <meshStandardMaterial map={woodTexture} color="#654321" />
+      </mesh>
+      
+      <mesh position={[-10.25, fenceHeight / 2, halfSize]} castShadow receiveShadow>
+        <boxGeometry args={[frontFenceLength, fenceHeight, 0.2]} />
+        <meshStandardMaterial map={woodTexture} color="#654321" />
+      </mesh>
+      
+      <mesh position={[10.25, fenceHeight / 2, halfSize]} castShadow receiveShadow>
+        <boxGeometry args={[frontFenceLength, fenceHeight, 0.2]} />
+        <meshStandardMaterial map={woodTexture} color="#654321" />
+      </mesh>
+    </group>
+  );
+}
+
+function ZooEntrance() {
+  const woodTexture = useTexture("/textures/wood.jpg");
+  
+  return (
+    <group position={[0, 0, 17.5]}>
+      <mesh position={[-3, 2, 0]} castShadow receiveShadow>
+        <boxGeometry args={[0.3, 4, 0.3]} />
+        <meshStandardMaterial map={woodTexture} color="#654321" />
+      </mesh>
+      
+      <mesh position={[3, 2, 0]} castShadow receiveShadow>
+        <boxGeometry args={[0.3, 4, 0.3]} />
+        <meshStandardMaterial map={woodTexture} color="#654321" />
+      </mesh>
+      
+      <mesh position={[0, 4, 0]} castShadow receiveShadow>
+        <boxGeometry args={[6.6, 0.5, 0.5]} />
+        <meshStandardMaterial map={woodTexture} color="#8B4513" />
+      </mesh>
+      
+      <Text
+        position={[0, 4.5, 0]}
+        fontSize={0.8}
+        color="#FFD700"
+        anchorX="center"
+        anchorY="middle"
+        outlineWidth={0.08}
+        outlineColor="black"
+        fontWeight="bold"
+      >
+        MITS ZOO
+      </Text>
+    </group>
+  );
+}
+
 function Sky() {
   const skyTexture = useTexture("/textures/sky.png");
 
@@ -185,6 +260,8 @@ export function ZooScene() {
       <Sky />
       <Ground />
       <Pavement />
+      <ZooPerimeter />
+      <ZooEntrance />
       <AudioManager />
       
       <Enclosure position={[-8, 0, -5]} size={[8, 8]} type="savanna" />
