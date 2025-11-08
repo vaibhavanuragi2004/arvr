@@ -4,6 +4,9 @@ import { useGLTF, Text, useKeyboardControls } from "@react-three/drei";
 import { useTexture } from "@react-three/drei";
 import * as THREE from "three";
 import { VRControls } from "./VRControls";
+import { AudioManager } from "./AudioManager";
+import { Enclosure } from "./Enclosures";
+import { InfoPanel } from "./InfoPanel";
 
 interface AnimalProps {
   modelPath: string;
@@ -11,11 +14,33 @@ interface AnimalProps {
   scale?: number;
   label: string;
   rotation?: [number, number, number];
+  animationType?: 'idle' | 'walk' | 'fly';
 }
 
-function Animal({ modelPath, position, scale = 2.5, label, rotation = [0, 0, 0] }: AnimalProps) {
+function Animal({ modelPath, position, scale = 2.5, label, rotation = [0, 0, 0], animationType = 'idle' }: AnimalProps) {
   const { scene } = useGLTF(modelPath);
   const groupRef = useRef<THREE.Group>(null);
+  const timeRef = useRef(0);
+
+  useFrame((state, delta) => {
+    if (!groupRef.current) return;
+    timeRef.current += delta;
+
+    switch (animationType) {
+      case 'idle':
+        groupRef.current.rotation.y = Math.sin(timeRef.current * 0.5) * 0.1;
+        groupRef.current.position.y = position[1] + Math.sin(timeRef.current * 2) * 0.05;
+        break;
+      case 'walk':
+        groupRef.current.rotation.y += delta * 0.3;
+        groupRef.current.position.y = position[1] + Math.abs(Math.sin(timeRef.current * 4)) * 0.1;
+        break;
+      case 'fly':
+        groupRef.current.position.y = position[1] + Math.sin(timeRef.current * 1.5) * 0.3;
+        groupRef.current.rotation.z = Math.sin(timeRef.current * 2) * 0.05;
+        break;
+    }
+  });
 
   return (
     <group ref={groupRef} position={position}>
@@ -129,26 +154,63 @@ export function ZooScene() {
       <Lighting />
       <Sky />
       <Ground />
+      <AudioManager />
       
+      <Enclosure position={[-8, 0, -5]} size={[8, 8]} type="savanna" />
       <Animal
         modelPath="/models/lion.glb"
         position={[-8, 0, -5]}
         label="Lion"
         rotation={[0, Math.PI / 4, 0]}
+        animationType="walk"
+      />
+      <InfoPanel
+        position={[-11, 1.5, -5]}
+        title="African Lion"
+        facts={[
+          "Lions are the only cats that live in groups called prides",
+          "A lion's roar can be heard from up to 5 miles away",
+          "They can run up to 50 mph in short bursts",
+          "Male lions sleep up to 20 hours a day"
+        ]}
       />
       
+      <Enclosure position={[8, 0, -5]} size={[10, 10]} type="jungle" />
       <Animal
         modelPath="/models/elephant.glb"
         position={[8, 0, -5]}
         label="Elephant"
         rotation={[0, -Math.PI / 4, 0]}
+        animationType="idle"
+      />
+      <InfoPanel
+        position={[13, 1.5, -5]}
+        title="African Elephant"
+        facts={[
+          "Elephants are the largest land animals on Earth",
+          "They can communicate using infrasound over long distances",
+          "An elephant's trunk has over 40,000 muscles",
+          "They have excellent memory and can recognize other elephants after years apart"
+        ]}
       />
       
+      <Enclosure position={[0, 0, -8]} size={[6, 6]} type="aviary" />
       <Animal
         modelPath="/models/bird.glb"
         position={[0, 1, -8]}
         label="Tropical Parrot"
         scale={2}
+        animationType="fly"
+      />
+      <InfoPanel
+        position={[0, 1.5, -5]}
+        title="Tropical Parrot"
+        facts={[
+          "Parrots are among the most intelligent birds",
+          "Some species can live over 80 years",
+          "They use their feet to hold and manipulate food",
+          "Parrots can learn and mimic human speech"
+        ]}
       />
       
       <Player />
