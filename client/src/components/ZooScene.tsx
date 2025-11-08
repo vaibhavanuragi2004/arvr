@@ -73,6 +73,36 @@ function Ground() {
   );
 }
 
+function Pavement() {
+  const asphaltTexture = useTexture("/textures/asphalt.png");
+  asphaltTexture.wrapS = asphaltTexture.wrapT = THREE.RepeatWrapping;
+  asphaltTexture.repeat.set(2, 2);
+
+  return (
+    <group>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.02, 0]} receiveShadow>
+        <planeGeometry args={[16, 10]} />
+        <meshStandardMaterial map={asphaltTexture} />
+      </mesh>
+      
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[-8, 0.02, -2.5]} receiveShadow>
+        <planeGeometry args={[4, 5]} />
+        <meshStandardMaterial map={asphaltTexture} />
+      </mesh>
+      
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[8, 0.02, -2.5]} receiveShadow>
+        <planeGeometry args={[4, 5]} />
+        <meshStandardMaterial map={asphaltTexture} />
+      </mesh>
+      
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.02, -7.5]} receiveShadow>
+        <planeGeometry args={[4, 5]} />
+        <meshStandardMaterial map={asphaltTexture} />
+      </mesh>
+    </group>
+  );
+}
+
 function Sky() {
   const skyTexture = useTexture("/textures/sky.png");
 
@@ -154,6 +184,7 @@ export function ZooScene() {
       <Lighting />
       <Sky />
       <Ground />
+      <Pavement />
       <AudioManager />
       
       <Enclosure position={[-8, 0, -5]} size={[8, 8]} type="savanna" />
