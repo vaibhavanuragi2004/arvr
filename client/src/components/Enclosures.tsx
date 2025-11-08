@@ -82,10 +82,10 @@ export function Enclosure({ position, size, type }: EnclosureProps) {
         />
       </mesh>
 
-      <Fence start={corners[0]} end={corners[1]} height={2} />
-      <Fence start={corners[1]} end={corners[2]} height={2} />
-      <Fence start={corners[2]} end={corners[3]} height={2} />
-      <Fence start={corners[3]} end={corners[0]} height={2} />
+      <Fence start={corners[0]} end={corners[1]} height={1.2} />
+      <Fence start={corners[1]} end={corners[2]} height={1.2} />
+      <Fence start={corners[2]} end={corners[3]} height={1.2} />
+      <Fence start={corners[3]} end={corners[0]} height={1.2} />
 
       {type === 'savanna' && (
         <>
