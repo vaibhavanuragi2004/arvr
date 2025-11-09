@@ -264,16 +264,16 @@ export function ZooScene() {
       <ZooEntrance />
       <AudioManager />
       
-      <Enclosure position={[-8, 0, -5]} size={[8, 8]} type="savanna" />
+      <Enclosure position={[-12, 0, -7]} size={[8, 8]} type="savanna" />
       <Animal
         modelPath="/models/lion.glb"
-        position={[-8, 0, -5]}
+        position={[-12, 0, -7]}
         label="Lion"
         rotation={[0, Math.PI / 4, 0]}
         animationType="walk"
       />
       <InfoPanel
-        position={[-11, 1.5, -5]}
+        position={[-15, 1.5, -7]}
         title="African Lion"
         facts={[
           "Lions are the only cats that live in groups called prides",
@@ -283,17 +283,17 @@ export function ZooScene() {
         ]}
       />
       
-      <Enclosure position={[8, 0, -5]} size={[10, 10]} type="savanna" />
+      <Enclosure position={[12, 0, -7]} size={[10, 10]} type="savanna" />
       <Animal
         modelPath="/models/giraffe.glb"
-        position={[8, 1, -5]}
+        position={[12, 1, -7]}
         label="Giraffe"
         scale={4}
         rotation={[0, -Math.PI / 4, 0]}
         animationType="idle"
       />
       <InfoPanel
-        position={[13, 1.5, -5]}
+        position={[17, 1.5, -7]}
         title="Giraffe"
         facts={[
           "Giraffes are the tallest mammals on Earth, reaching up to 18 feet",
@@ -303,16 +303,16 @@ export function ZooScene() {
         ]}
       />
       
-      <Enclosure position={[0, 0, -8]} size={[6, 6]} type="aviary" />
+      <Enclosure position={[0, 0, -13]} size={[6, 6]} type="aviary" />
       <Animal
         modelPath="/models/bird.glb"
-        position={[0, 1, -8]}
+        position={[0, 1, -13]}
         label="Tropical Parrot"
         scale={2}
         animationType="fly"
       />
       <InfoPanel
-        position={[0, 1.5, -5]}
+        position={[0, 1.5, -8]}
         title="Tropical Parrot"
         facts={[
           "Parrots are among the most intelligent birds",
