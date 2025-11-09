@@ -76,27 +76,27 @@ function Ground() {
 function Pavement() {
   const asphaltTexture = useTexture("/textures/asphalt.png");
   asphaltTexture.wrapS = asphaltTexture.wrapT = THREE.RepeatWrapping;
-  asphaltTexture.repeat.set(2, 2);
+  asphaltTexture.repeat.set(3, 3);
 
   return (
     <group>
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.02, 3]} receiveShadow>
-        <planeGeometry args={[20, 8]} />
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.02, 2]} receiveShadow>
+        <planeGeometry args={[30, 6]} />
         <meshStandardMaterial map={asphaltTexture} />
       </mesh>
       
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[-8, 0.02, 0]} receiveShadow>
-        <planeGeometry args={[4, 2]} />
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[-12, 0.02, -2]} receiveShadow>
+        <planeGeometry args={[4, 4]} />
         <meshStandardMaterial map={asphaltTexture} />
       </mesh>
       
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[8, 0.02, 0.5]} receiveShadow>
-        <planeGeometry args={[4, 1]} />
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[12, 0.02, -2]} receiveShadow>
+        <planeGeometry args={[4, 4]} />
         <meshStandardMaterial map={asphaltTexture} />
       </mesh>
       
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.02, -2.5]} receiveShadow>
-        <planeGeometry args={[4, 5]} />
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.02, -6]} receiveShadow>
+        <planeGeometry args={[4, 10]} />
         <meshStandardMaterial map={asphaltTexture} />
       </mesh>
     </group>
