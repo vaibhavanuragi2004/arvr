@@ -80,22 +80,22 @@ function Pavement() {
 
   return (
     <group>
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.02, 0]} receiveShadow>
-        <planeGeometry args={[16, 10]} />
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.02, 3]} receiveShadow>
+        <planeGeometry args={[20, 8]} />
         <meshStandardMaterial map={asphaltTexture} />
       </mesh>
       
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[-8, 0.02, -2.5]} receiveShadow>
-        <planeGeometry args={[4, 5]} />
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[-8, 0.02, 0]} receiveShadow>
+        <planeGeometry args={[4, 2]} />
         <meshStandardMaterial map={asphaltTexture} />
       </mesh>
       
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[8, 0.02, -2.5]} receiveShadow>
-        <planeGeometry args={[4, 5]} />
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[8, 0.02, 0.5]} receiveShadow>
+        <planeGeometry args={[4, 1]} />
         <meshStandardMaterial map={asphaltTexture} />
       </mesh>
       
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.02, -7.5]} receiveShadow>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.02, -2.5]} receiveShadow>
         <planeGeometry args={[4, 5]} />
         <meshStandardMaterial map={asphaltTexture} />
       </mesh>
