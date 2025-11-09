@@ -86,17 +86,17 @@ function Pavement() {
       </mesh>
       
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[-12, 0.02, -2]} receiveShadow>
-        <planeGeometry args={[4, 4]} />
+        <planeGeometry args={[4, 2]} />
         <meshStandardMaterial map={asphaltTexture} />
       </mesh>
       
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[12, 0.02, -2]} receiveShadow>
-        <planeGeometry args={[4, 4]} />
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[12, 0.02, -1.5]} receiveShadow>
+        <planeGeometry args={[4, 1]} />
         <meshStandardMaterial map={asphaltTexture} />
       </mesh>
       
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.02, -6]} receiveShadow>
-        <planeGeometry args={[4, 10]} />
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.02, -5.5]} receiveShadow>
+        <planeGeometry args={[4, 9]} />
         <meshStandardMaterial map={asphaltTexture} />
       </mesh>
     </group>

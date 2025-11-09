@@ -48,9 +48,9 @@ export function AudioManager() {
     ambientSoundRef.current = ambientSound;
 
     const animalAudioData: Array<{ position: [number, number, number]; soundUrl: string; refDistance: number; volume: number; playbackRate?: number; delay?: number }> = [
-      { position: [-8, 0, -5], soundUrl: '/sounds/hit.mp3', refDistance: 5, volume: 0.2, playbackRate: 1.0 },
-      { position: [8, 0, -5], soundUrl: '/sounds/hit.mp3', refDistance: 5, volume: 0.15, playbackRate: 0.85, delay: 0.3 },
-      { position: [0, 1, -8], soundUrl: '/sounds/success.mp3', refDistance: 4, volume: 0.25, playbackRate: 1.0 },
+      { position: [-12, 0, -7], soundUrl: '/sounds/hit.mp3', refDistance: 5, volume: 0.2, playbackRate: 1.0 },
+      { position: [12, 1, -7], soundUrl: '/sounds/hit.mp3', refDistance: 5, volume: 0.15, playbackRate: 0.85, delay: 0.3 },
+      { position: [0, 1, -13], soundUrl: '/sounds/success.mp3', refDistance: 4, volume: 0.25, playbackRate: 1.0 },
     ];
 
     animalAudioData.forEach(({ position, soundUrl, refDistance, volume, playbackRate = 1.0, delay = 0 }) => {
