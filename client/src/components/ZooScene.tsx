@@ -283,22 +283,22 @@ export function ZooScene() {
         ]}
       />
       
-      <Enclosure position={[8, 0, -5]} size={[10, 10]} type="jungle" />
+      <Enclosure position={[8, 0, -5]} size={[10, 10]} type="savanna" />
       <Animal
-        modelPath="/models/elephant.glb"
+        modelPath="/models/giraffe.glb"
         position={[8, 0, -5]}
-        label="Elephant"
+        label="Giraffe"
         rotation={[0, -Math.PI / 4, 0]}
         animationType="idle"
       />
       <InfoPanel
         position={[13, 1.5, -5]}
-        title="African Elephant"
+        title="Giraffe"
         facts={[
-          "Elephants are the largest land animals on Earth",
-          "They can communicate using infrasound over long distances",
-          "An elephant's trunk has over 40,000 muscles",
-          "They have excellent memory and can recognize other elephants after years apart"
+          "Giraffes are the tallest mammals on Earth, reaching up to 18 feet",
+          "Their long necks have only 7 vertebrae, same as humans",
+          "Each giraffe has a unique spot pattern like human fingerprints",
+          "They can run up to 35 mph and only need 30 minutes of sleep per day"
         ]}
       />
       
