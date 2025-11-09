@@ -286,8 +286,9 @@ export function ZooScene() {
       <Enclosure position={[8, 0, -5]} size={[10, 10]} type="savanna" />
       <Animal
         modelPath="/models/giraffe.glb"
-        position={[8, 0, -5]}
+        position={[8, 1, -5]}
         label="Giraffe"
+        scale={4}
         rotation={[0, -Math.PI / 4, 0]}
         animationType="idle"
       />
