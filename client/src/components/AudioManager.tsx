@@ -3,9 +3,12 @@ import { useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 
 export function AudioManager() {
-  const { camera } = useThree();
+  const { camera, scene } = useThree();
   const ambientSoundRef = useRef<THREE.Audio | null>(null);
-  const animalSoundsRef = useRef<THREE.Audio[]>([]);
+  const animalSoundsRef = useRef<THREE.PositionalAudio[]>([]);
+  const meshesRef = useRef<THREE.Mesh[]>([]);
+  const geometriesRef = useRef<THREE.BufferGeometry[]>([]);
+  const materialsRef = useRef<THREE.Material[]>([]);
   const cleanupHandlersRef = useRef<(() => void)[]>([]);
 
   useEffect(() => {
@@ -44,20 +47,21 @@ export function AudioManager() {
     });
     ambientSoundRef.current = ambientSound;
 
-    const animalAudioData: Array<{ soundUrl: string; volume: number; playbackRate?: number; delay?: number }> = [
-      { soundUrl: '/sounds/hit.mp3', volume: 0.2, playbackRate: 1.0 },
-      { soundUrl: '/sounds/hit.mp3', volume: 0.15, playbackRate: 0.85, delay: 0.3 },
-      { soundUrl: '/sounds/success.mp3', volume: 0.25, playbackRate: 1.0 },
+    const animalAudioData: Array<{ position: [number, number, number]; soundUrl: string; refDistance: number; volume: number; playbackRate?: number; delay?: number }> = [
+      { position: [-12, 0, -7], soundUrl: '/sounds/hit.mp3', refDistance: 5, volume: 0.2, playbackRate: 1.0 },
+      { position: [12, 1, -7], soundUrl: '/sounds/hit.mp3', refDistance: 5, volume: 0.15, playbackRate: 0.85, delay: 0.3 },
+      { position: [0, 1, -13], soundUrl: '/sounds/success.mp3', refDistance: 4, volume: 0.25, playbackRate: 1.0 },
     ];
 
-    animalAudioData.forEach(({ soundUrl, volume, playbackRate = 1.0, delay = 0 }) => {
-      const sound = new THREE.Audio(audioListener);
+    animalAudioData.forEach(({ position, soundUrl, refDistance, volume, playbackRate = 1.0, delay = 0 }) => {
+      const sound = new THREE.PositionalAudio(audioListener);
       let animalClickHandler: (() => void) | null = null;
       
       audioLoader.load(soundUrl, (buffer) => {
         if (!isMounted) return;
         
         sound.setBuffer(buffer);
+        sound.setRefDistance(refDistance);
         sound.setLoop(true);
         sound.setVolume(volume);
         sound.playbackRate = playbackRate;
@@ -82,7 +86,17 @@ export function AudioManager() {
           });
         }
 
+        const geometry = new THREE.SphereGeometry(0.1, 8, 8);
+        const material = new THREE.MeshBasicMaterial({ visible: false });
+        const mesh = new THREE.Mesh(geometry, material);
+        mesh.position.set(...position);
+        mesh.add(sound);
+        scene.add(mesh);
+
         animalSoundsRef.current.push(sound);
+        meshesRef.current.push(mesh);
+        geometriesRef.current.push(geometry);
+        materialsRef.current.push(material);
       });
     });
 
@@ -94,11 +108,17 @@ export function AudioManager() {
         ambientSoundRef.current = null;
       }
       animalSoundsRef.current.forEach(sound => sound.stop());
+      meshesRef.current.forEach(mesh => scene.remove(mesh));
+      geometriesRef.current.forEach(geometry => geometry.dispose());
+      materialsRef.current.forEach(material => material.dispose());
       cleanupHandlersRef.current.forEach(cleanup => cleanup());
       animalSoundsRef.current = [];
+      meshesRef.current = [];
+      geometriesRef.current = [];
+      materialsRef.current = [];
       cleanupHandlersRef.current = [];
     };
-  }, [camera]);
+  }, [camera, scene]);
 
   return null;
 }
