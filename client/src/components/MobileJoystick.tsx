@@ -61,6 +61,7 @@ export function MobileJoystick() {
       if (window.mobileJoystickDirection) {
         window.mobileJoystickDirection.x = x / maxDistance;
         window.mobileJoystickDirection.y = y / maxDistance;
+        console.log('Joystick moving:', window.mobileJoystickDirection);
       }
     };
 

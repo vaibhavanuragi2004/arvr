@@ -48,6 +48,7 @@ export function MobileControls() {
     const moveDirection = window.mobileJoystickDirection || { x: 0, y: 0 };
     if (moveDirection.x === 0 && moveDirection.y === 0) return;
 
+    console.log('Moving camera with direction:', moveDirection);
     const speed = 5;
     const forward = new THREE.Vector3();
     camera.getWorldDirection(forward);
