@@ -36,6 +36,9 @@ export function Instructions() {
         <p style={{ margin: '5px 0' }}><strong>Desktop Controls:</strong></p>
         <p style={{ margin: '5px 0' }}>• WASD or Arrow Keys - Move around</p>
         <p style={{ margin: '5px 0' }}>• Mouse - Look around (click to lock pointer)</p>
+        <p style={{ margin: '10px 0 5px 0' }}><strong>Mobile Controls:</strong></p>
+        <p style={{ margin: '5px 0' }}>• Drag screen - Look around</p>
+        <p style={{ margin: '5px 0' }}>• On-screen joystick - Move around</p>
         <p style={{ margin: '10px 0 5px 0' }}><strong>VR Mode:</strong></p>
         <p style={{ margin: '5px 0' }}>• Click "Enter VR" button to experience in VR headset</p>
       </div>

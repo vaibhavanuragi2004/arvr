@@ -7,6 +7,7 @@ import { VRControls } from "./VRControls";
 import { AudioManager } from "./AudioManager";
 import { Enclosure } from "./Enclosures";
 import { InfoPanel } from "./InfoPanel";
+import { MobileControls } from "./MobileControls";
 
 interface AnimalProps {
   modelPath: string;
@@ -324,6 +325,7 @@ export function ZooScene() {
       
       <Player />
       <VRControls />
+      <MobileControls />
     </>
   );
 }
