@@ -267,7 +267,7 @@ export function ZooScene() {
       <Enclosure position={[-12, 0, -7]} size={[8, 8]} type="savanna" />
       <Animal
         modelPath="/models/lion.glb"
-        position={[-12, 0, -7]}
+        position={[-12, 1, -7]}
         label="Lion"
         rotation={[0, Math.PI / 4, 0]}
         animationType="walk"
@@ -286,7 +286,7 @@ export function ZooScene() {
       <Enclosure position={[12, 0, -7]} size={[10, 10]} type="savanna" />
       <Animal
         modelPath="/models/giraffe.glb"
-        position={[12, 1, -7]}
+        position={[12, 2, -7]}
         label="Giraffe"
         scale={4}
         rotation={[0, -Math.PI / 4, 0]}
