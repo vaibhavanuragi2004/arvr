@@ -16,10 +16,12 @@ export function MobileJoystick() {
     window.mobileJoystickDirection = { x: 0, y: 0 };
     
     const checkMobile = () => {
-      const mobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) ||
+      const hasTouchScreen = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
+      const mobile = hasTouchScreen || 
+        /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) ||
         (window.innerWidth <= 768);
       setIsMobile(mobile);
-      console.log('Mobile detected:', mobile);
+      console.log('Mobile/Touch detected:', mobile, 'Has touch:', hasTouchScreen);
     };
     
     checkMobile();
