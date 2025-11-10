@@ -45,11 +45,12 @@ export function MobileControls() {
   }, [camera, gl]);
 
   useFrame((state, delta) => {
-    const moveDirection = window.mobileJoystickDirection || { x: 0, y: 0 };
+    if (!window.mobileJoystickDirection) return;
+    
+    const moveDirection = window.mobileJoystickDirection;
     if (moveDirection.x === 0 && moveDirection.y === 0) return;
 
-    console.log('Moving camera with direction:', moveDirection);
-    const speed = 5;
+    const speed = 8;
     const forward = new THREE.Vector3();
     camera.getWorldDirection(forward);
     forward.y = 0;
@@ -61,6 +62,8 @@ export function MobileControls() {
     camera.position.addScaledVector(forward, -moveDirection.y * speed * delta);
     camera.position.addScaledVector(right, moveDirection.x * speed * delta);
     camera.position.y = 2;
+    
+    console.log('Camera moving:', { x: moveDirection.x.toFixed(2), y: moveDirection.y.toFixed(2) });
   });
 
   return null;
