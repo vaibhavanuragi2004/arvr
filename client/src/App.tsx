@@ -6,6 +6,7 @@ import { ZooScene, Controls } from "./components/ZooScene";
 import { PointerLockControls } from "./components/PointerLockControls";
 import { VRButton } from "./components/VRButton";
 import { Instructions } from "./components/Instructions";
+import { MobileJoystick } from "./components/MobileJoystick";
 
 const controls = [
   { name: Controls.forward, keys: ["KeyW", "ArrowUp"] },
@@ -51,6 +52,7 @@ function App() {
           <>
             <Instructions />
             <VRButton />
+            <MobileJoystick />
           </>
         )}
       </KeyboardControls>
