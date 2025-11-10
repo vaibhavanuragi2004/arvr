@@ -97,16 +97,32 @@ export function MobileJoystick() {
   if (!isMobile) return null;
 
   return (
-    <div
-      style={{
-        position: 'fixed',
-        bottom: '30px',
-        left: '50%',
-        transform: 'translateX(-50%)',
-        zIndex: 9999,
-        pointerEvents: 'none',
-      }}
-    >
+    <>
+      <div
+        style={{
+          position: 'fixed',
+          top: '10px',
+          right: '10px',
+          background: 'rgba(0,0,0,0.7)',
+          color: 'white',
+          padding: '10px',
+          borderRadius: '8px',
+          fontSize: '12px',
+          zIndex: 9999,
+        }}
+      >
+        X: {position.x.toFixed(1)} Y: {position.y.toFixed(1)}
+      </div>
+      <div
+        style={{
+          position: 'fixed',
+          bottom: '30px',
+          left: '50%',
+          transform: 'translateX(-50%)',
+          zIndex: 9999,
+          pointerEvents: 'none',
+        }}
+      >
       <div
         ref={joystickRef}
         style={{
@@ -155,5 +171,6 @@ export function MobileJoystick() {
         </div>
       </div>
     </div>
+    </>
   );
 }
