@@ -50,7 +50,7 @@ export function MobileControls() {
     const moveDirection = window.mobileJoystickDirection;
     if (moveDirection.x === 0 && moveDirection.y === 0) return;
 
-    const speed = 8;
+    const speed = 10;
     const forward = new THREE.Vector3();
     camera.getWorldDirection(forward);
     forward.y = 0;
@@ -62,8 +62,6 @@ export function MobileControls() {
     camera.position.addScaledVector(forward, -moveDirection.y * speed * delta);
     camera.position.addScaledVector(right, moveDirection.x * speed * delta);
     camera.position.y = 2;
-    
-    console.log('Camera moving:', { x: moveDirection.x.toFixed(2), y: moveDirection.y.toFixed(2) });
   });
 
   return null;

@@ -20,8 +20,9 @@ export function MobileJoystick() {
       const mobile = hasTouchScreen || 
         /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) ||
         (window.innerWidth <= 768);
-      setIsMobile(mobile);
-      console.log('Mobile/Touch detected:', mobile, 'Has touch:', hasTouchScreen);
+      
+      setIsMobile(true);
+      console.log('Mobile/Touch detected:', mobile, 'Has touch:', hasTouchScreen, 'Forcing joystick ON for testing');
     };
     
     checkMobile();
@@ -30,23 +31,15 @@ export function MobileJoystick() {
   }, []);
 
   useEffect(() => {
-    const handleTouchStart = (e: TouchEvent) => {
-      e.preventDefault();
-      isDragging.current = true;
-      console.log('Joystick touch start');
-    };
-
-    const handleTouchMove = (e: TouchEvent) => {
-      if (!isDragging.current || !joystickRef.current) return;
-      e.preventDefault();
-
-      const touch = e.touches[0];
+    const updateJoystick = (clientX: number, clientY: number) => {
+      if (!joystickRef.current) return;
+      
       const rect = joystickRef.current.getBoundingClientRect();
       const centerX = rect.left + rect.width / 2;
       const centerY = rect.top + rect.height / 2;
 
-      const deltaX = touch.clientX - centerX;
-      const deltaY = touch.clientY - centerY;
+      const deltaX = clientX - centerX;
+      const deltaY = clientY - centerY;
 
       const distance = Math.sqrt(deltaX * deltaX + deltaY * deltaY);
       const maxDistance = 40;
@@ -63,11 +56,26 @@ export function MobileJoystick() {
       if (window.mobileJoystickDirection) {
         window.mobileJoystickDirection.x = x / maxDistance;
         window.mobileJoystickDirection.y = y / maxDistance;
-        console.log('Joystick moving:', window.mobileJoystickDirection);
+        console.log('🕹️ Joystick:', window.mobileJoystickDirection.x.toFixed(2), window.mobileJoystickDirection.y.toFixed(2));
       }
     };
 
-    const handleTouchEnd = (e: TouchEvent) => {
+    const handleStart = (e: TouchEvent | MouseEvent) => {
+      e.preventDefault();
+      isDragging.current = true;
+      console.log('🎯 Joystick start');
+    };
+
+    const handleMove = (e: TouchEvent | MouseEvent) => {
+      if (!isDragging.current) return;
+      e.preventDefault();
+
+      const clientX = 'touches' in e ? e.touches[0].clientX : e.clientX;
+      const clientY = 'touches' in e ? e.touches[0].clientY : e.clientY;
+      updateJoystick(clientX, clientY);
+    };
+
+    const handleEnd = (e: TouchEvent | MouseEvent) => {
       e.preventDefault();
       isDragging.current = false;
       setPosition({ x: 0, y: 0 });
@@ -75,21 +83,29 @@ export function MobileJoystick() {
         window.mobileJoystickDirection.x = 0;
         window.mobileJoystickDirection.y = 0;
       }
-      console.log('Joystick touch end');
+      console.log('🛑 Joystick end');
     };
 
     const joystick = joystickRef.current;
     if (joystick) {
-      joystick.addEventListener('touchstart', handleTouchStart, { passive: false });
-      joystick.addEventListener('touchmove', handleTouchMove, { passive: false });
-      joystick.addEventListener('touchend', handleTouchEnd, { passive: false });
+      joystick.addEventListener('touchstart', handleStart as any, { passive: false });
+      joystick.addEventListener('touchmove', handleMove as any, { passive: false });
+      joystick.addEventListener('touchend', handleEnd as any, { passive: false });
+      
+      joystick.addEventListener('mousedown', handleStart as any);
+      document.addEventListener('mousemove', handleMove as any);
+      document.addEventListener('mouseup', handleEnd as any);
     }
 
     return () => {
       if (joystick) {
-        joystick.removeEventListener('touchstart', handleTouchStart);
-        joystick.removeEventListener('touchmove', handleTouchMove);
-        joystick.removeEventListener('touchend', handleTouchEnd);
+        joystick.removeEventListener('touchstart', handleStart as any);
+        joystick.removeEventListener('touchmove', handleMove as any);
+        joystick.removeEventListener('touchend', handleEnd as any);
+        
+        joystick.removeEventListener('mousedown', handleStart as any);
+        document.removeEventListener('mousemove', handleMove as any);
+        document.removeEventListener('mouseup', handleEnd as any);
       }
     };
   }, []);
