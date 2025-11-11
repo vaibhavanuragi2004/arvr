@@ -221,8 +221,12 @@ function Player() {
 
   useFrame((state, delta) => {
     const { forward, back, left, right } = get();
+    
+    if (forward || back || left || right) {
+      console.log('Keys pressed:', { forward, back, left, right });
+    }
 
-    const speed = 5;
+    const speed = 8;
     direction.current.set(0, 0, 0);
 
     if (forward) direction.current.z -= 1;
@@ -232,21 +236,23 @@ function Player() {
 
     if (direction.current.length() > 0) {
       direction.current.normalize();
+      
+      const moveX = direction.current.x * speed * delta;
+      const moveZ = direction.current.z * speed * delta;
+
+      const forward3 = new THREE.Vector3();
+      camera.getWorldDirection(forward3);
+      forward3.y = 0;
+      forward3.normalize();
+
+      const right3 = new THREE.Vector3();
+      right3.crossVectors(forward3, new THREE.Vector3(0, 1, 0));
+
+      camera.position.addScaledVector(forward3, -moveZ);
+      camera.position.addScaledVector(right3, moveX);
+
+      console.log('Camera moved to:', camera.position.x.toFixed(1), camera.position.z.toFixed(1));
     }
-
-    const moveX = direction.current.x * speed * delta;
-    const moveZ = direction.current.z * speed * delta;
-
-    const forward3 = new THREE.Vector3();
-    camera.getWorldDirection(forward3);
-    forward3.y = 0;
-    forward3.normalize();
-
-    const right3 = new THREE.Vector3();
-    right3.crossVectors(forward3, new THREE.Vector3(0, 1, 0));
-
-    camera.position.addScaledVector(forward3, -moveZ);
-    camera.position.addScaledVector(right3, moveX);
 
     camera.position.y = 2;
   });

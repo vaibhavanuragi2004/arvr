@@ -34,8 +34,9 @@ export function Instructions() {
       </h2>
       <div style={{ fontSize: '14px', lineHeight: '1.6' }}>
         <p style={{ margin: '5px 0' }}><strong>Desktop Controls:</strong></p>
+        <p style={{ margin: '5px 0', color: '#ffeb3b', fontWeight: 'bold' }}>👉 CLICK SCREEN FIRST to enable controls!</p>
         <p style={{ margin: '5px 0' }}>• WASD or Arrow Keys - Move around</p>
-        <p style={{ margin: '5px 0' }}>• Mouse - Look around (click to lock pointer)</p>
+        <p style={{ margin: '5px 0' }}>• Mouse - Look around</p>
         <p style={{ margin: '10px 0 5px 0' }}><strong>Mobile Controls:</strong></p>
         <p style={{ margin: '5px 0' }}>• Drag screen - Look around</p>
         <p style={{ margin: '5px 0' }}>• On-screen joystick - Move around</p>
